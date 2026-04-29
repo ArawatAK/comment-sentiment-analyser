@@ -24,11 +24,11 @@ const AdminLogin = () => {
         setAdmin({ email });
         navigate("/admin/"); // Redirect to admin profile
       } else {
-        setError(response.data.message || "Login failed");
+        setError(response.data.message || "Login Failed");
       }
     } catch (error) {
       console.error("Error logging in:", error);
-      setError("Invalid email or password. Please try again.");
+      setError("Invalid e-mail or Password. Please try again.");
     }
   };
 
@@ -76,7 +76,7 @@ const AdminLogin = () => {
           Login
         </button>
       </form>
-      {/* <p className="text-center mt-6 text-gray-600 text-sm">
+      { <p className="text-center mt-6 text-gray-600 text-sm">
         Don't have an account?{" "}
         <Link
           to="/admin/signup"
@@ -84,7 +84,7 @@ const AdminLogin = () => {
         >
           Sign up
         </Link>
-      </p> */}
+      </p> }
     </div>
   );
 };
