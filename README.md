@@ -12,4 +12,4 @@ To run the backend code:
 - Contents of .env:
 
   YOUTUBE_API_KEY="api_key"
-  TWITTER_API_KEY="api_key"
+  TWITTER_BEARER_TOKEN="bearer_token"

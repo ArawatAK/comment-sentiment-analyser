@@ -1,11 +1,15 @@
 from flask import Blueprint, request, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 from models import User, db, Admin  # Import User and db from models.py
+import logging
 
 auth = Blueprint('auth', __name__)
 
-@auth.route('/login', methods=['POST'])
+@auth.route('/login', methods=['GET', 'POST', 'OPTIONS'])
 def login():
+    if request.method == 'OPTIONS':
+        return '', 204
+    
     data = request.json
     email = data.get('email').strip()
     password = data.get('password').strip()
@@ -17,34 +21,46 @@ def login():
     else:
         return jsonify({"message": "Invalid email or password", "status": "error"}), 401
 
-@auth.route('/register', methods=['POST'])
+@auth.route('/register', methods=['GET', 'POST', 'OPTIONS'])
 def register():
-    data = request.json
-    username = data.get('username')
-    email = data.get('email')
-    password = data.get('password')
-
-    # Check if email or username already exists
-    if User.query.filter_by(user_email=email).first():
-        return jsonify({"message": "Email already exists", "status": "error"}), 400
+    if request.method == 'OPTIONS':
+        return '', 204
     
+    try:
+        data = request.json
+        username = data.get('username')
+        email = data.get('email')
+        password = data.get('password')
 
-    # Hash the password
-    hashed_password = generate_password_hash(password)
+        # Check if email or username already exists
+        if User.query.filter_by(user_email=email).first():
+            return jsonify({"message": "Email already exists", "status": "error"}), 400
+        
 
-    # Create a new user instance
-    new_user = User(user_name=username, user_email=email, user_password=hashed_password)
+        # Hash the password
+        hashed_password = generate_password_hash(password)
 
-    # Add the user to the database session
-    db.session.add(new_user)
+        # Create a new user instance
+        new_user = User(user_name=username, user_email=email, user_password=hashed_password)
 
-    # Commit the session to save the user to the database
-    db.session.commit()
+        # Add the user to the database session
+        db.session.add(new_user)
 
-    return jsonify({"message": "Registration successful", "status": "success"}), 201
+        # Commit the session to save the user to the database
+        db.session.commit()
 
-@auth.route('/admin-register', methods=['POST'])
+        return jsonify({"message": "Registration successful", "status": "success"}), 201
+    
+    except Exception as e:
+        db.session.rollback()
+        logging.error(f"Registration error: {str(e)}")
+        return jsonify({"message": f"Registration failed: {str(e)}", "status": "error"}), 500
+
+@auth.route('/admin-register', methods=['GET', 'POST', 'OPTIONS'])
 def admin_register():
+    if request.method == 'OPTIONS':
+        return '', 204
+    
     data = request.json
     username = data.get('username', '').strip()
     email = data.get('email', '').strip()
@@ -71,8 +87,11 @@ def admin_register():
 
     return jsonify({"message": "Registration successful", "status": "success"}), 201
 
-@auth.route('/change-password', methods=['POST'])
+@auth.route('/change-password', methods=['GET', 'POST', 'OPTIONS'])
 def change_password():
+    if request.method == 'OPTIONS':
+        return '', 204
+    
     data = request.json
     email = data.get('email').strip()
     old_password = data.get('old-password').strip()
@@ -102,8 +121,11 @@ def change_password():
     return jsonify({"message": "Password changed successfully", "status": "success"}), 200
 
 
-@auth.route('/api/admin-login', methods=['POST'])
+@auth.route('/api/admin-login', methods=['GET', 'POST', 'OPTIONS'])
 def admin_login():
+    if request.method == 'OPTIONS':
+        return '', 204
+    
     data = request.json
     email = data.get('email', '').strip()
     password = data.get('password', '').strip()
@@ -130,7 +152,7 @@ def admin_login():
     
 
 
-@auth.route('/api/admin-profile', methods=['GET'])
+@auth.route('/api/admin-profile', methods=['GET', 'OPTIONS'])
 def admin_profile():
     # Assuming you have some way to identify the logged-in admin
     # For example, by using a token or session

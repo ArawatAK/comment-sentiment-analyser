@@ -34,7 +34,11 @@ if not youtube_API_key or not twitter_bearer_token:
 
 # Flask init
 app = Flask(__name__)
-CORS(app, supports_credentials=True)
+CORS(app, 
+     origins="*",
+     allow_headers=["Content-Type", "Authorization"],
+     methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+     supports_credentials=False)
 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:@localhost/comment-analyser'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False

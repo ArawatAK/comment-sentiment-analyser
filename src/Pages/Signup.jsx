@@ -63,10 +63,10 @@ const Signup = () => {
         navigate("/login");
       }
     } catch (error) {
-      console.error("Signup error:", error.response.data.message);
+      console.error("Signup error:", error);
+      const serverMessage = error.response?.data?.message;
       setError(
-        error.response.data.message ||
-          "Registration failed. Please check your details."
+        serverMessage || "Registration failed. Please check your details."
       );
       setMessage("");
     } finally {
