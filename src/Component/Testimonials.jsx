@@ -24,7 +24,7 @@ export default function TestimonialsSection() {
             What Our Users Say
           </motion.h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            See how Reactify is transforming YouTube content analysis for
+            See how Comment Analyzer is transforming YouTube content analysis for
             creators, researchers, and businesses.
           </p>
         </div>
@@ -35,7 +35,7 @@ export default function TestimonialsSection() {
             {
               name: "Rajesh Kumar",
               review:
-                "Reactify helped me filter spam and understand my audience’s sentiment. A game changer!",
+                "Comment Analyzer helped me filter spam and understand my audience’s sentiment. A game changer!",
               avatar: "🧑‍💻",
             },
             {
@@ -100,7 +100,7 @@ export default function TestimonialsSection() {
             AI-Powered Insights
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Reactify has analyzed millions of comments with unmatched accuracy
+            Comment Analyzer has analyzed millions of comments with unmatched accuracy
             and speed.
           </p>
 

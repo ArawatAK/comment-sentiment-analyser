@@ -13,7 +13,7 @@ const AboutUs = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          About <span className="text-[#14B8A6]">Reactify</span>
+          About <span className="text-[#14B8A6]">Comment Analyzer</span>
         </motion.h2>
 
         {/* Content Section */}
@@ -27,7 +27,7 @@ const AboutUs = () => {
           >
             <img
               src={about}
-              alt="About Reactify"
+              alt="About Comment Analyzer"
               className="w-full rounded-2xl shadow-lg"
             />
           </motion.div>
@@ -43,7 +43,7 @@ const AboutUs = () => {
               Analyze YouTube Comments Smarter!
             </h3>
             <p className="text-gray-700 mb-4 leading-relaxed">
-              Reactify is an AI-powered platform that allows users to analyze
+              Comment Analyzer is an AI-powered platform that allows users to analyze
               YouTube comments for sentiment, download results in CSV format,
               and extract all comments at once.
             </p>

@@ -8,7 +8,7 @@ import {
   FaHeart,
 } from "react-icons/fa";
 import { HiMail, HiLocationMarker } from "react-icons/hi";
-import logo from "../assets/logo.png";
+// logo removed per branding change
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -22,7 +22,7 @@ const Footer = () => {
           {/* Brand Section */}
           <div className="md:col-span-1">
             <Link to="/" className="inline-block mb-4">
-              <img src={logo} alt="Reactify Logo" className="h-10" />
+              <span className="text-lg font-bold text-[#1E3A8A]">Comment Analyzer</span>
             </Link>
             <p className="text-gray-600 text-sm leading-relaxed mb-6">
               AI-powered sentiment analysis for YouTube comments. Understand
@@ -135,7 +135,7 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             {/* Copyright */}
             <p className="text-gray-500 text-sm">
-              © {currentYear} Reactify. All rights reserved.
+              © {currentYear} Comment Analyzer. All rights reserved.
             </p>
 
             {/* Made with love */}

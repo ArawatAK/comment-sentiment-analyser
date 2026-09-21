@@ -3,7 +3,7 @@ import { CgProfile } from "react-icons/cg";
 import { FiMenu, FiX } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { useAuth } from "./../AuthContext";
-import Logo from "../assets/logo.png";
+// logo removed per branding change
 
 function Navbar() {
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
@@ -18,11 +18,8 @@ function Navbar() {
     <nav className="bg-white/80 backdrop-blur-md border-b border-gray-200 py-3 px-6 sticky top-0 z-50 w-full shadow-sm">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Left Section: Logo */}
-        <Link
-          to="/"
-          className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-        >
-          <img src={Logo} className="h-10" alt="Reactify Logo" />
+        <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          <span className="text-xl font-bold text-[#1E3A8A]">Comment Analyzer</span>
         </Link>
 
         {/* Desktop Navigation */}

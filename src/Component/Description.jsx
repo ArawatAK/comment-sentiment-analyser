@@ -114,7 +114,7 @@ export default function DescriptionSection() {
           <h2 className="text-4xl md:text-6xl font-bold text-gray-900 tracking-tight">
             Why Choose{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#14B8A6] via-emerald-500 to-teal-500">
-              Reactify
+              Comment Analyzer
             </span>
           </h2>
           <p className="text-gray-600 mt-6 max-w-xl mx-auto text-lg">
@@ -297,7 +297,7 @@ export default function DescriptionSection() {
                         />
                       </svg>
                       <span className="text-xs text-gray-500 font-mono">
-                        reactify.app/analyzer
+                        commentanalyzer.app/analyzer
                       </span>
                     </div>
                   </div>

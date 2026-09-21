@@ -27,26 +27,24 @@ def register():
         return '', 204
     
     try:
-        data = request.json
-        username = data.get('username')
-        email = data.get('email')
-        password = data.get('password')
+        data = request.get_json(silent=True) or {}
+        username = (data.get('username') or '').strip()
+        email = (data.get('email') or '').strip()
+        password = (data.get('password') or '').strip()
 
-        # Check if email or username already exists
+        if not username or not email or not password:
+            return jsonify({"message": "Username, email, and password are required", "status": "error"}), 400
+
+        if User.query.filter_by(user_name=username).first():
+            return jsonify({"message": "Username already exists", "status": "error"}), 400
+
         if User.query.filter_by(user_email=email).first():
             return jsonify({"message": "Email already exists", "status": "error"}), 400
-        
 
-        # Hash the password
         hashed_password = generate_password_hash(password)
-
-        # Create a new user instance
         new_user = User(user_name=username, user_email=email, user_password=hashed_password)
 
-        # Add the user to the database session
         db.session.add(new_user)
-
-        # Commit the session to save the user to the database
         db.session.commit()
 
         return jsonify({"message": "Registration successful", "status": "success"}), 201

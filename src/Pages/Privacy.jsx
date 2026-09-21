@@ -23,7 +23,7 @@ const PrivacyPolicy = () => {
           transition={{ duration: 0.8 }}
         >
           <p className="text-gray-700 leading-relaxed">
-            At <b>Reactify</b>, we prioritize your privacy. This Privacy Policy
+            At <b>Comment Analyzer</b>, we prioritize your privacy. This Privacy Policy
             outlines the types of personal information we collect, how we use
             it, and the steps we take to protect your data.
           </p>

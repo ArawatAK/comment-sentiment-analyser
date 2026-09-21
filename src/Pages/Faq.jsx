@@ -11,9 +11,9 @@ const FAQPage = () => {
   // Dummy FAQ Data
   const faqs = [
     {
-      question: "What is Reactify?",
+      question: "What is Comment Analyzer?",
       answer:
-        "Reactify is a cutting-edge platform that provides sentiment analysis for YouTube comments, helping users gain insights into audience opinions.",
+        "Comment Analyzer is a cutting-edge platform that provides sentiment analysis for YouTube comments, helping users gain insights into audience opinions.",
     },
     {
       question: "How does the sentiment analysis work?",
@@ -21,14 +21,14 @@ const FAQPage = () => {
         "We use advanced AI models to analyze comments, categorizing them as positive, negative, or neutral based on their content.",
     },
     {
-      question: "Is Reactify free to use?",
+      question: "Is Comment Analyzer free to use?",
       answer:
-        "Yes, Reactify offers a free plan with limited features. We also have premium plans for advanced analytics.",
+        "Yes, Comment Analyzer offers a free plan with limited features. We also have premium plans for advanced analytics.",
     },
     {
-      question: "Can I use Reactify for my YouTube channel?",
+      question: "Can I use Comment Analyzer for my YouTube channel?",
       answer:
-        "Absolutely! Reactify helps YouTube creators understand audience engagement and improve content strategy.",
+        "Absolutely! Comment Analyzer helps YouTube creators understand audience engagement and improve content strategy.",
     },
   ];
 

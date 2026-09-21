@@ -89,7 +89,7 @@ const Signup = () => {
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/70 via-[#1E3A8A]/50 to-[#14B8A6]/40 flex flex-col justify-end p-10">
-            <h2 className="text-4xl font-bold text-white mb-3">Join Reactify!</h2>
+            <h2 className="text-4xl font-bold text-white mb-3">Join Comment Analyzer!</h2>
             <p className="text-white/80 text-lg">
               Create an account and start analyzing YouTube comments today
             </p>

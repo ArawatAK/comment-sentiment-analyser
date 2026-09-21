@@ -46,7 +46,7 @@ const ContactUs = () => {
             </h3>
             <p className="text-gray-700 mb-4">
               Have any questions? Feel free to reach out to us. We're here to
-              help you with **Reactify** and sentiment analysis.
+              help you with Comment Analyzer and sentiment analysis.
             </p>
 
             <div className="mt-4">
@@ -56,7 +56,7 @@ const ContactUs = () => {
 
             <div className="mt-4">
               <p className="text-[#1E3A8A] font-medium">📧 Email:</p>
-              <p className="text-gray-700">support@reactify.com</p>
+              <p className="text-gray-700">support@commentanalyzer.com</p>
             </div>
 
             <div className="mt-4">

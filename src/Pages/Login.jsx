@@ -190,7 +190,7 @@ const Login = () => {
             </div>
             <div className="relative flex justify-center text-sm">
               <span className="px-4 bg-white text-gray-500">
-                New to Reactify?
+                New to Comment Analyzer?
               </span>
             </div>
           </div>
